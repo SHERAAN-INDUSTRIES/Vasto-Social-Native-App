@@ -3,7 +3,7 @@ import { View, Text } from "react-native";
 export default function Signup(){
     return(
         <View>
-            <Text>Sign Up</Text>
+            <Text className="text-xl font-bold text-red-300">Sign Up</Text>
         </View>
     )
 }

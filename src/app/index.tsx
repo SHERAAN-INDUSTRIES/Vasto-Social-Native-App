@@ -6,12 +6,13 @@ export default function Index() {
   verifyInstallation();
 
   return (
-    <View className={"bg-slate-400 p-10"}>
+    <View className={"h-full w-full flex justify-center items-center"}>
       <Text className="text-xl font-bold text-red-300">
         Edit src/app/index.tsx to edit this screen.
       </Text>
       
       <Link href="/(auth)/signup">Sign Up</Link>
+      <Link href="/(auth)/signin">Sign In</Link>
     </View>
   );
 }
