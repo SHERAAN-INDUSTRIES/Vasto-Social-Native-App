@@ -72,47 +72,50 @@ export default function ShotsScreen() {
           </View>
         </View>
 
-        {/* Vertical shot stage card — fluid aspect ratio scales on small phones */}
-        <View className="mb-[18px] aspect-[3/4] max-h-[495px] w-full items-center justify-end rounded-[28px] bg-[#EDF1F7] dark:bg-[#212D43] px-5 py-6">
-          <View className="aspect-square w-[72%] max-w-[242px] rounded-full bg-[#AAE5EE] dark:bg-[#346675]" />
-          <View className="-mt-1.5 aspect-square w-[47%] max-w-[158px] rounded-full bg-[#B8B4F4] dark:bg-[#4E5086]" />
+        {/* Video Card */}
+        <View className={"relative w-full justify-end "}>
+          {/* Creator row + Follow CTA */}
+          <View className="mb-3.5 flex-row items-center justify-between gap-3 absolute z-10 p-2">
+            <View className="flex-1 flex-row items-center gap-3">
+              <View className="h-[38px] w-[38px] rounded-full bg-vasto-primary" />
+              <View className="flex-1">
+                <Text className="text-[14px] font-bold text-vasto-text dark:text-vasto-textDark">
+                  {PLACEHOLDER_SHOT.creatorHandle}
+                </Text>
+                <Text className="mt-0.5 text-[12px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
+                  {PLACEHOLDER_SHOT.caption}
+                </Text>
+              </View>
+            </View>
 
-          <View className="-mt-2 items-center gap-1">
-            <Text className="text-[28px] font-black tracking-[-0.6px] text-vasto-text dark:text-vasto-textDark">
-              {PLACEHOLDER_SHOT.title}
-            </Text>
-            <Text className="text-[13px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
-              {PLACEHOLDER_SHOT.subtitle}
-            </Text>
-          </View>
-        </View>
-
-        {/* Creator row + Follow CTA */}
-        <View className="mb-3.5 flex-row items-center justify-between gap-3">
-          <View className="flex-1 flex-row items-center gap-3">
-            <View className="h-[38px] w-[38px] rounded-full bg-vasto-primary" />
-            <View className="flex-1">
-              <Text className="text-[14px] font-bold text-vasto-text dark:text-vasto-textDark">
-                {PLACEHOLDER_SHOT.creatorHandle}
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => setIsFollowing((prev) => !prev)}
+            >
+              <Text className="text-[14px] font-bold text-vasto-primary">
+                {isFollowing ? "Following" : "+ Follow"}
               </Text>
-              <Text className="mt-0.5 text-[12px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
-                {PLACEHOLDER_SHOT.caption}
+            </Pressable>
+          </View>
+
+          {/* Vertical shot stage card — fluid aspect ratio scales on small phones */}
+          <View className="aspect-[3/4]  w-full items-center justify-end rounded-[20px] bg-[#EDF1F7] dark:bg-[#212D43] px-5 py-6">
+            <View className="aspect-square w-[72%] max-w-[242px] rounded-full bg-[#AAE5EE] dark:bg-[#346675]" />
+            <View className="-mt-1.5 aspect-square w-[47%] max-w-[158px] rounded-full bg-[#B8B4F4] dark:bg-[#4E5086]" />
+
+            <View className="-mt-2 items-center gap-1">
+              <Text className="text-[28px] font-black tracking-[-0.6px] text-vasto-text dark:text-vasto-textDark">
+                {PLACEHOLDER_SHOT.title}
+              </Text>
+              <Text className="text-[13px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
+                {PLACEHOLDER_SHOT.subtitle}
               </Text>
             </View>
           </View>
-
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => setIsFollowing((prev) => !prev)}
-          >
-            <Text className="text-[14px] font-bold text-vasto-primary">
-              {isFollowing ? "Following" : "+ Follow"}
-            </Text>
-          </Pressable>
-        </View>
-
-        {/* Engagement bar */}
-        <View className="flex-row items-center gap-6">
+          {/* Engagement bar */}
+        
+        </View>    
+        <View className="flex-row items-center gap-6 p-2">
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Like shot"
@@ -152,6 +155,8 @@ export default function ShotsScreen() {
             </Text>
           </Pressable>
         </View>
+
+        
       </ScrollView>
 
       {/* Shots comments sheet (`05_Comments_Sheet_Shots`) */}
