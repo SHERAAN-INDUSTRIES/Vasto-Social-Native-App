@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, View } from "react-native";
+import { Text, View, Image } from "react-native";
 
 type VastoLogoMarkProps = {
   /** Show the lowercase "vasto" wordmark next to the rounded icon badge. */
@@ -27,13 +27,10 @@ export function VastoLogoMark({
           borderRadius: Math.round(badgeSize * 0.28),
         }}
       >
-        <Text
-          className="font-extrabold tracking-[-0.5px] text-white"
-          // TODO(nativewind): dynamic — fontSize scales proportionally with badgeSize prop
-          style={{ fontSize: Math.round(badgeSize * 0.52) }}
-        >
-          V
-        </Text>
+        <Image source={require("../../assets/Logo/vasto-transparent.png")} 
+        className={"h-[50px] w-[50px]"}
+        style={{ fontSize: Math.round(badgeSize * 0.52) }}
+        />
       </View>
 
       {showWordmark ? (

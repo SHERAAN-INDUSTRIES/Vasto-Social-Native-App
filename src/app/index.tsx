@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View, Image } from "react-native";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Animated, {
@@ -125,9 +125,7 @@ export default function WelcomeScreen() {
               <View className="aspect-square w-[76%] items-center justify-center rounded-full bg-[#C5D7F8] dark:bg-[#2D4160]">
                 <View className="aspect-square w-[70%] items-center justify-center rounded-full bg-[#8E8CF4] dark:bg-[#615BA6]">
                   <View className="aspect-square w-[62%] items-center justify-center rounded-full bg-[#26C1D3] dark:bg-[#40C7D6]">
-                    <Text className="text-[34px] font-extrabold text-white">
-                      V
-                    </Text>
+                    <Image source={require("../../assets/Logo/vasto-transparent.png")} className={"h-[70px] w-[70px]"}/>
                   </View>
                 </View>
               </View>

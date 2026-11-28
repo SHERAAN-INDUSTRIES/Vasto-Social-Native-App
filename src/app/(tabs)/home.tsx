@@ -75,11 +75,6 @@ export default function HomeScreen() {
     lastTapRef.current = now;
   };
 
-  const heartOverlayStyle = useAnimatedStyle(() => ({
-    opacity: heartOpacity.value,
-    transform: [{ scale: heartScale.value }],
-  }));
-
   return (
     <SafeAreaView
       edges={["top"]}
@@ -207,7 +202,7 @@ export default function HomeScreen() {
         </ScrollView>
 
         {/* Featured feed post card */}
-        <View className="gap-3">
+        <View className="h-auto justify-evenly gap-3">
           {/* Author header */}
           <View className="flex-row items-center justify-between">
             <View className="flex-row items-center gap-2.5">
@@ -236,24 +231,14 @@ export default function HomeScreen() {
           </View>
 
           {/* Post media card — fluid height/aspect scales cleanly on small phones; double-tap to like */}
-          <Pressable
-            onPress={handleCardPress}
-            className="aspect-square max-h-[330px] w-full items-center justify-end gap-5 rounded-[28px] bg-[#EDF1F7] dark:bg-[#212D43] px-5 pb-7"
-          >
-            <View className="aspect-square w-[48%] max-w-[154px] items-center justify-center rounded-full bg-[#BDB9F5] dark:bg-[#444875]">
-              {/* Double-tap heart burst (`01_Home_Feed_Double_Tap_Like`) */}
-              <Animated.View
-                // TODO(nativewind): dynamic — Reanimated shared value scale/opacity burst
-                style={heartOverlayStyle}
-              >
-                <VastoIcon name="heart" size={64} color="#FFFFFF" fill="#FFFFFF" />
-              </Animated.View>
-            </View>
-
-            <Text className="text-center text-[18px] font-extrabold tracking-[-0.3px] text-vasto-text dark:text-vasto-textDark">
-              {PLACEHOLDER_POST.cardTitle}
-            </Text>
-          </Pressable>
+          <View className={"w-dvw bg-[#EDF1F7] dark:bg-[#212D43] justify-center items-center"}>
+            <Pressable
+              onPress={handleCardPress}
+              className="aspect-square h-auto w-full items-center justify-end gap-5 rounded-[28px] bg-[#EDF1F7] dark:bg-[#212D43] px-5 pb-7"
+            >
+            
+            </Pressable>
+          </View>
 
           {/* Engagement row */}
           <View className="flex-row items-center justify-between pt-0.5">
