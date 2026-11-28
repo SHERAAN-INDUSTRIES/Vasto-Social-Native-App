@@ -21,17 +21,14 @@ const PLACEHOLDER_POST = {
   cardTitle: "MOMENTS THAT MOVE US",
   likesCount: "2.4k",
   commentsCount: 186,
-  caption: "Little reminders to slow down and enjoy the view ✨",
+  caption: "Little reminders to slow down and enjoy the view.",
 } as const;
 
 type FeedFilter = "forYou" | "following" | "nearby";
 
-/**
- * Home Feed screen (`src/app/(tabs)/home.tsx`).
- * Implements `04 Home Feed` (light & dark), `01_Home_Feed_Double_Tap_Like`,
- * and triggers `CommentsSheetModal` (`02_Comments_Sheet_Home` / `03` / `04`).
- */
+
 export default function HomeScreen() {
+
   const { theme } = useVastoTheme();
 
   // Local UI-only state for feed filter, like/bookmark toggles, and comments modal.
