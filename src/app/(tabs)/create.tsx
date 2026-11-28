@@ -99,7 +99,7 @@ export default function CreateScreen() {
 
           {/* Editable quote card canvas — aspect ratio scales nicely on smaller phones */}
           <View
-            className={`mb-[22px] aspect-square max-h-[315px] w-full items-center justify-center gap-2.5 rounded-[28px] px-5 py-7 ${canvasBgClass}`}
+            className={`mb-[22px] aspect-square w-full items-center justify-center gap-2.5 rounded-[28px] px-5 py-7 ${canvasBgClass}`}
           >
             <TextInput
               value={quoteText}
@@ -108,12 +108,10 @@ export default function CreateScreen() {
               textAlign="center"
               placeholder="Write something..."
               placeholderTextColor={placeholderColor}
-              className={`w-full text-center text-[22px] leading-[30px] tracking-[-0.4px] ${canvasTextClass} ${quoteTypographyClass}`}
+              className={`w-[80%] text-center text-[22px] leading-[30px] tracking-[-0.4px] ${canvasTextClass} ${quoteTypographyClass}`}
             />
 
-            <Text
-              className={`text-[11px] font-bold tracking-[0.8px] ${canvasSubTextClass}`}
-            >
+            <Text className={`text-[11px] font-bold tracking-[0.8px] ${canvasSubTextClass}`}>
               — VASTO THOUGHTS
             </Text>
           </View>

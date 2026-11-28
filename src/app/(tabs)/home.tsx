@@ -1,26 +1,19 @@
 import React, { useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withDelay,
-  withSequence,
-  withTiming,
-} from "react-native-reanimated";
+import { Easing, useSharedValue, withDelay, withSequence, withTiming } from "react-native-reanimated";
 import { VastoIcon, useVastoTheme } from "@/assets/VastoAssets/src";
 import { CommentsSheetModal } from "@/components/CommentsSheetModal";
 
 // Local static placeholder data for the Home Feed (`04 Home Feed`).
 // Replace these literal blocks when wiring real feed endpoints later.
-const PLACEHOLDER_STORIES = {
-  s1: { label: "Your story" },
-  s2: { label: "Amina" },
-  s3: { label: "Jay" },
-  s4: { label: "Nia" },
-  s5: { label: "Leo" },
-} as const;
+const PLACEHOLDER_STORIES = [
+  {s1: { label: "Your story" }},
+  {s2: { label: "Amina" }},
+  {s3: { label: "Jay" }},
+  {s4: { label: "Nia" }},
+  {s5: { label: "Leo" }},
+ ] as const;
 
 const PLACEHOLDER_POST = {
   author: "amina.k",
@@ -164,7 +157,7 @@ export default function HomeScreen() {
           <View className="items-center gap-1.5">
             <View className="h-14 w-14 rounded-full bg-vasto-primary" />
             <Text className="text-[12px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
-              {PLACEHOLDER_STORIES.s1.label}
+              {PLACEHOLDER_STORIES[0].s1.label}
             </Text>
           </View>
 
@@ -172,7 +165,7 @@ export default function HomeScreen() {
           <View className="items-center gap-1.5">
             <View className="h-14 w-14 rounded-full border-2 border-vasto-primary bg-vasto-secondary" />
             <Text className="text-[12px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
-              {PLACEHOLDER_STORIES.s2.label}
+              {PLACEHOLDER_STORIES[1].s2.label}
             </Text>
           </View>
 
@@ -180,7 +173,7 @@ export default function HomeScreen() {
           <View className="items-center gap-1.5">
             <View className="h-14 w-14 rounded-full border-2 border-vasto-primary bg-vasto-accent" />
             <Text className="text-[12px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
-              {PLACEHOLDER_STORIES.s3.label}
+              {PLACEHOLDER_STORIES[2].s3.label}
             </Text>
           </View>
 
@@ -188,7 +181,7 @@ export default function HomeScreen() {
           <View className="items-center gap-1.5">
             <View className="h-14 w-14 rounded-full bg-vasto-primary" />
             <Text className="text-[12px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
-              {PLACEHOLDER_STORIES.s4.label}
+              {PLACEHOLDER_STORIES[3].s4.label}
             </Text>
           </View>
 
@@ -196,7 +189,7 @@ export default function HomeScreen() {
           <View className="items-center gap-1.5">
             <View className="h-14 w-14 rounded-full border-2 border-vasto-primary bg-vasto-secondary" />
             <Text className="text-[12px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
-              {PLACEHOLDER_STORIES.s5.label}
+              {PLACEHOLDER_STORIES[4].s5.label}
             </Text>
           </View>
         </ScrollView>

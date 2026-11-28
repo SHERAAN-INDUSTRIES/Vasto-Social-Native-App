@@ -99,18 +99,10 @@ export default function ShotsScreen() {
           </View>
 
           {/* Vertical shot stage card — fluid aspect ratio scales on small phones */}
-          <View className="aspect-[3/4]  w-full items-center justify-end rounded-[20px] bg-[#EDF1F7] dark:bg-[#212D43] px-5 py-6">
-            <View className="aspect-square w-[72%] max-w-[242px] rounded-full bg-[#AAE5EE] dark:bg-[#346675]" />
-            <View className="-mt-1.5 aspect-square w-[47%] max-w-[158px] rounded-full bg-[#B8B4F4] dark:bg-[#4E5086]" />
+          <View className="aspect-[3/4] w-full items-center justify-end rounded-[20px] bg-[#EDF1F7] dark:bg-[#212D43] px-5 py-6">
+            
+            {/*Video goes hire*/}
 
-            <View className="-mt-2 items-center gap-1">
-              <Text className="text-[28px] font-black tracking-[-0.6px] text-vasto-text dark:text-vasto-textDark">
-                {PLACEHOLDER_SHOT.title}
-              </Text>
-              <Text className="text-[13px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
-                {PLACEHOLDER_SHOT.subtitle}
-              </Text>
-            </View>
           </View>
           {/* Engagement bar */}
         

@@ -19,7 +19,7 @@ export function VastoLogoMark({
   return (
     <View className="flex-row items-center gap-3">
       <View
-        className="items-center justify-center bg-vasto-primary"
+        className="items-center justify-center"
         // TODO(nativewind): dynamic — dimensions and borderRadius scale from runtime badgeSize prop
         style={{
           width: badgeSize,
@@ -29,7 +29,6 @@ export function VastoLogoMark({
       >
         <Image source={require("../../assets/Logo/vasto-transparent.png")} 
         className={"h-[50px] w-[50px]"}
-        style={{ fontSize: Math.round(badgeSize * 0.52) }}
         />
       </View>
 
