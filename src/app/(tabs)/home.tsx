@@ -1,12 +1,19 @@
 import React, { useRef, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, FlatList, Text, View, Image } from "react-native";
+import Video from 'react-native-video'
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Easing, useSharedValue, withDelay, withSequence, withTiming } from "react-native-reanimated";
 import { VastoIcon, useVastoTheme } from "@/assets/VastoAssets/src";
 import { CommentsSheetModal } from "@/components/CommentsSheetModal";
+import Data from "@/SampleData/Posts";
 
 // Local static placeholder data for the Home Feed (`04 Home Feed`).
 // Replace these literal blocks when wiring real feed endpoints later.
+
+const post = new Data()
+const postData = post.posts()
+
+
 const PLACEHOLDER_STORIES = [
   {s1: { label: "Your story" }},
   {s2: { label: "Amina" }},
@@ -64,17 +71,10 @@ export default function HomeScreen() {
     }
     lastTapRef.current = now;
   };
-
-  return (
-    <SafeAreaView
-      edges={["top"]}
-      className="flex-1 bg-vasto-bg dark:bg-vasto-bgDark"
-    >
-      <ScrollView
-        contentContainerClassName="px-4 pt-1.5 pb-6"
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Top brand bar with action icons */}
+  function StreamHeade(){
+    return(
+      <>
+      {/* Top brand bar with action icons */}
         <View className="mb-3.5 flex-row items-center justify-between">
           <Text className="text-[24px] font-extrabold tracking-[-0.6px] text-vasto-text dark:text-vasto-textDark">
             vasto
@@ -145,11 +145,7 @@ export default function HomeScreen() {
         </View>
 
         {/* Story avatars row — each item written literally (no mapping) */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerClassName="gap-4 pb-5"
-        >
+        <View className="gap-4 pb-5 flex-row">
           {/* Story 1: Your story */}
           <View className="items-center gap-1.5">
             <View className="h-14 w-14 rounded-full bg-vasto-primary" />
@@ -189,119 +185,139 @@ export default function HomeScreen() {
               {PLACEHOLDER_STORIES[4].s5.label}
             </Text>
           </View>
-        </ScrollView>
-
-        {/* Featured feed post card */}
-        <View className="h-auto justify-evenly gap-3">
-          {/* Author header */}
-          <View className="flex-row items-center justify-between">
-            <View className="flex-row items-center gap-2.5">
-              <View className="h-[38px] w-[38px] rounded-full bg-vasto-secondary" />
-              <View>
-                <Text className="text-[14px] font-bold text-vasto-text dark:text-vasto-textDark">
-                  {PLACEHOLDER_POST.author}
-                </Text>
-                <Text className="text-[12px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
-                  {PLACEHOLDER_POST.meta}
-                </Text>
-              </View>
-            </View>
-
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Post options"
-              hitSlop={8}
-            >
-              <VastoIcon
-                name="more"
-                size={20}
-                color={theme.colors.textSecondary}
-              />
-            </Pressable>
-          </View>
-
-          {/* Post media card — fluid height/aspect scales cleanly on small phones; double-tap to like */}
-          <View className={"w-dvw bg-[#EDF1F7] dark:bg-[#212D43] justify-center items-center"}>
-            <Pressable
-              onPress={handleCardPress}
-              className="aspect-square h-auto w-full items-center justify-end gap-5 rounded-[28px] bg-[#EDF1F7] dark:bg-[#212D43] px-5 pb-7"
-            >
-            
-            </Pressable>
-          </View>
-
-          {/* Engagement row */}
-          <View className="flex-row items-center justify-between pt-0.5">
-            <View className="flex-row items-center gap-5">
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Like post"
-                onPress={() => setIsLiked((prev) => !prev)}
-                className="flex-row items-center gap-1.5"
-              >
-                <VastoIcon
-                  name="heart"
-                  size={20}
-                  color={isLiked ? theme.colors.like : theme.colors.text}
-                />
-                <Text className="text-[14px] font-semibold text-vasto-text dark:text-vasto-textDark">
-                  {PLACEHOLDER_POST.likesCount}
-                </Text>
-              </Pressable>
-
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Open comments"
-                onPress={() => setCommentsOpen(true)}
-                className="flex-row items-center gap-1.5"
-              >
-                <VastoIcon name="message" size={20} color={theme.colors.text} />
-                <Text className="text-[14px] font-semibold text-vasto-text dark:text-vasto-textDark">
-                  {PLACEHOLDER_POST.commentsCount}
-                </Text>
-              </Pressable>
-
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Share post"
-                className="flex-row items-center gap-1.5"
-              >
-                <VastoIcon name="share" size={18} color={theme.colors.text} />
-                <Text className="text-[14px] font-semibold text-vasto-text dark:text-vasto-textDark">
-                  Share
-                </Text>
-              </Pressable>
-            </View>
-
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Bookmark post"
-              hitSlop={8}
-              onPress={() => setIsBookmarked((prev) => !prev)}
-            >
-              <VastoIcon
-                name="bookmark"
-                size={20}
-                color={
-                  isBookmarked ? theme.colors.primary : theme.colors.textSecondary
-                }
-              />
-            </Pressable>
-          </View>
-
-          {/* Post caption & comments sheet trigger */}
-          <Text className="text-[13px] leading-[19px] text-vasto-text dark:text-vasto-textDark">
-            <Text className="font-bold">{PLACEHOLDER_POST.author} </Text>
-            {PLACEHOLDER_POST.caption}
-          </Text>
-
-          <Pressable onPress={() => setCommentsOpen(true)}>
-            <Text className="text-[13px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
-              View all {PLACEHOLDER_POST.commentsCount} comments
-            </Text>
-          </Pressable>
         </View>
-      </ScrollView>
+      </>
+    )
+  }
+
+  return (
+    <SafeAreaView
+      edges={["top"]}
+      className="flex-1 bg-vasto-bg dark:bg-vasto-bgDark px-4 pt-1.5 pb-6">
+
+        <FlatList
+         data={postData}
+         ListHeaderComponent={()=> <StreamHeade/>}
+         showsVerticalScrollIndicator={false}
+         renderItem={({item})=>{
+            return(
+              
+              <View className="h-auto justify-evenly gap-4 mb-9">
+                {/* Author header */}
+                <View className="flex-row items-center justify-between">
+                  <View className="flex-row items-center gap-2.5">
+                    <Image source={{uri:item.profile_image}} className="h-[38px] w-[38px] rounded-full" />
+                    <View>
+                      <Text className="text-[14px] font-bold text-vasto-text dark:text-vasto-textDark">
+                        {item.username}
+                      </Text>
+                      <Text className="text-[12px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
+                        {item.meta.location} • {item.meta.upload_time}
+                      </Text>
+                    </View>
+                  </View>
+
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Post options"
+                    hitSlop={8}
+                  >
+                    <VastoIcon
+                      name="more"
+                      size={20}
+                      color={theme.colors.textSecondary}
+                    />
+                  </Pressable>
+                </View>
+
+                {/* Post media card — fluid height/aspect scales cleanly on small phones; double-tap to like */}
+                <View className={"w-dvw justify-center items-center"}>
+                  <Pressable
+                    onPress={handleCardPress}
+                    className="aspect-square w-full"
+                  >
+                  { item.type === 'image' && <Image source={{uri:item.post.image}} className="w-full h-full rounded-xl" /> }
+                  { /*item.type === 'video' && <Video source={{uri:item.post.video}} resizeMode="cover" repeat={true}   className="w-full h-full rounded-xl" /> */}
+                  </Pressable>
+                </View>
+
+                {/* Engagement row */}
+                <View className="flex-row items-center justify-between pt-0.5">
+                  <View className="flex-row items-center gap-5">
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel="Like post"
+                      onPress={() => setIsLiked((prev) => !prev)}
+                      className="flex-row items-center gap-1.5"
+                    >
+                      <VastoIcon
+                        name="heart"
+                        size={20}
+                        color={isLiked ? theme.colors.like : theme.colors.text}
+                      />
+                      <Text className="text-[14px] font-semibold text-vasto-text dark:text-vasto-textDark">
+                        {PLACEHOLDER_POST.likesCount}
+                      </Text>
+                    </Pressable>
+
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel="Open comments"
+                      onPress={() => setCommentsOpen(true)}
+                      className="flex-row items-center gap-1.5"
+                    >
+                      <VastoIcon name="message" size={20} color={theme.colors.text} />
+                      <Text className="text-[14px] font-semibold text-vasto-text dark:text-vasto-textDark">
+                        {PLACEHOLDER_POST.commentsCount}
+                      </Text>
+                    </Pressable>
+
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel="Share post"
+                      className="flex-row items-center gap-1.5"
+                    >
+                      <VastoIcon name="share" size={18} color={theme.colors.text} />
+                      <Text className="text-[14px] font-semibold text-vasto-text dark:text-vasto-textDark">
+                        Share
+                      </Text>
+                    </Pressable>
+                  </View>
+
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Bookmark post"
+                    hitSlop={8}
+                    onPress={() => setIsBookmarked((prev) => !prev)}
+                  >
+                    <VastoIcon
+                      name="bookmark"
+                      size={20}
+                      color={
+                        isBookmarked ? theme.colors.primary : theme.colors.textSecondary
+                      }
+                    />
+                  </Pressable>
+                </View>
+
+                {/* Post caption & comments sheet trigger */}
+                <Text className="text-[13px] leading-[19px] text-vasto-text dark:text-vasto-textDark">
+                  <Text className="font-bold">{item.post.caption} </Text>
+                  {PLACEHOLDER_POST.caption}
+                </Text>
+
+                <Pressable onPress={() => setCommentsOpen(true)}>
+                  <Text className="text-[13px] text-vasto-textSecondary dark:text-vasto-textSecondaryDark">
+                    View all {PLACEHOLDER_POST.commentsCount} comments
+                  </Text>
+                </Pressable>
+              </View>
+            )
+         }}
+         keyExtractor={(item)=>item.post_id}
+        />
+        
+      
 
       {/* Bottom comments modal (`02_Comments_Sheet_Home`) */}
       <CommentsSheetModal

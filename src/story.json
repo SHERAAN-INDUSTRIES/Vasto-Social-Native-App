@@ -1,0 +1,206 @@
+[
+  {
+    "user_id": "user-101#vasto-00101",
+    "username": "@mike",
+    "profile_image": "https://i.pravatar.cc/150?img=11",
+    "story_id": "story-101@vasto-00101",
+    "type": "video",
+    "story": {
+      "video": "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+      "capton": "first story of the day 🔥",
+      "likes": 17,
+      "share": 4,
+      "comments": {
+        "comment_id": "comment-101-story-101@vasto-00101",
+        "comments": 2
+      }
+    }
+  },
+  {
+    "user_id": "user-102#vasto-00102",
+    "username": "@promise-x",
+    "profile_image": "https://i.pravatar.cc/150?img=12",
+    "story_id": "story-102@vasto-00102",
+    "type": "image",
+    "story": {
+      "image": "https://picsum.photos/seed/story-vasto-102/1080/1920",
+      "capton": "quiet corner, loud thoughts 🧠",
+      "likes": 53,
+      "share": 9,
+      "comments": {
+        "comment_id": "comment-102-story-102@vasto-00102",
+        "comments": 6
+      }
+    }
+  },
+  {
+    "user_id": "user-103#vasto-00103",
+    "username": "@lena.codes",
+    "profile_image": "https://i.pravatar.cc/150?img=13",
+    "story_id": "story-103@vasto-00103",
+    "type": "video",
+    "story": {
+      "video": "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+      "capton": "quick escape before sunset 🌇",
+      "likes": 28,
+      "share": 6,
+      "comments": {
+        "comment_id": "comment-103-story-103@vasto-00103",
+        "comments": 4
+      }
+    }
+  },
+  {
+    "user_id": "user-104#vasto-00104",
+    "username": "@tunde_frames",
+    "profile_image": "https://i.pravatar.cc/150?img=14",
+    "story_id": "story-104@vasto-00104",
+    "type": "image",
+    "story": {
+      "image": "https://picsum.photos/seed/story-vasto-104/1080/1920",
+      "capton": "textures I can’t stop staring at 🧱",
+      "likes": 91,
+      "share": 13,
+      "comments": {
+        "comment_id": "comment-104-story-104@vasto-00104",
+        "comments": 11
+      }
+    }
+  },
+  {
+    "user_id": "user-105#vasto-00105",
+    "username": "@zara.wav",
+    "profile_image": "https://i.pravatar.cc/150?img=15",
+    "story_id": "story-105@vasto-00105",
+    "type": "video",
+    "story": {
+      "video": "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+      "capton": "little moments, big mood 🎬",
+      "likes": 64,
+      "share": 21,
+      "comments": {
+        "comment_id": "comment-105-story-105@vasto-00105",
+        "comments": 15
+      }
+    }
+  },
+  {
+    "user_id": "user-106#vasto-00106",
+    "username": "@kenji.lo",
+    "profile_image": "https://i.pravatar.cc/150?img=16",
+    "story_id": "story-106@vasto-00106",
+    "type": "image",
+    "story": {
+      "image": "https://picsum.photos/seed/story-vasto-106/1080/1920",
+      "capton": "took the long way home today 🛤️",
+      "likes": 39,
+      "share": 5,
+      "comments": {
+        "comment_id": "comment-106-story-106@vasto-00106",
+        "comments": 3
+      }
+    }
+  },
+  {
+    "user_id": "user-107#vasto-00107",
+    "username": "@amara.png",
+    "profile_image": "https://i.pravatar.cc/150?img=17",
+    "story_id": "story-107@vasto-00107",
+    "type": "video",
+    "story": {
+      "video": "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+      "capton": "joyride energy 🚗💨",
+      "likes": 142,
+      "share": 37,
+      "comments": {
+        "comment_id": "comment-107-story-107@vasto-00107",
+        "comments": 19
+      }
+    }
+  },
+  {
+    "user_id": "user-108#vasto-00108",
+    "username": "@noah_afterdark",
+    "profile_image": "https://i.pravatar.cc/150?img=18",
+    "story_id": "story-108@vasto-00108",
+    "type": "image",
+    "story": {
+      "image": "https://picsum.photos/seed/story-vasto-108/1080/1920",
+      "capton": "golden light on a random wall ✨",
+      "likes": 77,
+      "share": 11,
+      "comments": {
+        "comment_id": "comment-108-story-108@vasto-00108",
+        "comments": 7
+      }
+    }
+  },
+  {
+    "user_id": "user-109#vasto-00109",
+    "username": "@sofia.mov",
+    "profile_image": "https://i.pravatar.cc/150?img=19",
+    "story_id": "story-109@vasto-00109",
+    "type": "video",
+    "story": {
+      "video": "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+      "capton": "chaotic but make it aesthetic 🌪️",
+      "likes": 118,
+      "share": 29,
+      "comments": {
+        "comment_id": "comment-109-story-109@vasto-00109",
+        "comments": 14
+      }
+    }
+  },
+  {
+    "user_id": "user-110#vasto-00110",
+    "username": "@dami_visuals",
+    "profile_image": "https://i.pravatar.cc/150?img=20",
+    "story_id": "story-110@vasto-00110",
+    "type": "image",
+    "story": {
+      "image": "https://picsum.photos/seed/story-vasto-110/1080/1920",
+      "capton": "current view, current mood 🪟",
+      "likes": 46,
+      "share": 8,
+      "comments": {
+        "comment_id": "comment-110-story-110@vasto-00110",
+        "comments": 5
+      }
+    }
+  },
+  {
+    "user_id": "user-111#vasto-00111",
+    "username": "@ravi.raw",
+    "profile_image": "https://i.pravatar.cc/150?img=21",
+    "story_id": "story-111@vasto-00111",
+    "type": "video",
+    "story": {
+      "video": "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "capton": "background noise and good vibes 🎧",
+      "likes": 203,
+      "share": 66,
+      "comments": {
+        "comment_id": "comment-111-story-111@vasto-00111",
+        "comments": 31
+      }
+    }
+  },
+  {
+    "user_id": "user-112#vasto-00112",
+    "username": "@ella_sky",
+    "profile_image": "https://i.pravatar.cc/150?img=22",
+    "story_id": "story-112@vasto-00112",
+    "type": "image",
+    "story": {
+      "image": "https://picsum.photos/seed/story-vasto-112/1080/1920",
+      "capton": "saving this view for later 🌙",
+      "likes": 85,
+      "share": 17,
+      "comments": {
+        "comment_id": "comment-112-story-112@vasto-00112",
+        "comments": 10
+      }
+    }
+  }
+]
